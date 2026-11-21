@@ -71,6 +71,7 @@
       cat = "bat";
       ta = "tmux attach";
       tn = "tmux new";
+      ydl = "yt-dlp";
       nxc-stop = "sudo nixos-container stop";
       nxc-start = "sudo nixos-container start";
       nxc-login = "sudo nixos-container root-login";
