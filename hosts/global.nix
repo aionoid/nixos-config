@@ -15,6 +15,8 @@
   };
   system.autoUpgrade.channel = "https://nixos.org/channels/nixpkgs-unstable";
 
+  # use tailscale share on both WORK/HOME
+  services.tailscale.enable = true;
   # Install firefox.adb,dconf,zsh
   programs = {
     git.enable = true;
