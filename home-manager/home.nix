@@ -59,6 +59,7 @@
       foliate
       # for testing
       chromium
+      bleachbit
     ];
 
     shellAliases = {

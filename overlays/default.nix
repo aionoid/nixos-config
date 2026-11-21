@@ -10,6 +10,13 @@
     # example = prev.example.overrideAttrs (oldAttrs: rec {
     # ...
     # });
+    bleachbit = prev.bleachbit.overrideAttrs (oldAttrs: {
+      propagatedBuildInputs =
+        (oldAttrs.propagatedBuildInputs or [])
+        ++ [
+          final.python3Packages.psutil
+        ];
+    });
   };
 
   # When applied, the unstable nixpkgs set (declared in the flake inputs) will
