@@ -40,6 +40,7 @@
         with pkgs; [
           gdk-pixbuf
           librsvg
+          libgpg-error
         ];
     };
     # package = pkgs.appimage-run.override {
