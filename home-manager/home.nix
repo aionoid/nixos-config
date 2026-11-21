@@ -32,7 +32,8 @@
   home = {
     packages = with pkgs; [
       fastfetch
-      vlc
+      # vlc
+      cine
       qbittorrent
       # inkscape
       gimp
