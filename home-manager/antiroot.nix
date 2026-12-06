@@ -6,7 +6,8 @@
     homeDirectory = "/home/antiroot";
   };
   nixpkgs.config.permittedInsecurePackages = [
-    "googleearth-pro-7.3.6.10201"
+    # version must track the nixpkgs pin (7.3.7.1155 since the 2026-12 flake update)
+    "googleearth-pro-7.3.7.1155"
   ];
   home = {
     packages = with pkgs; [
