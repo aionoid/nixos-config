@@ -41,6 +41,9 @@
 
     "/mnt/DISK" = {
       device = "/dev/disk/by-uuid/30D0BB39D0BB03DE";
+      # NTFS data disk; fsType was dropped by accident in 043c1ea and the
+      # option is required at eval time
+      fsType = "ntfs3";
       options = [
         "nofail"
         "defaults"
@@ -64,7 +67,8 @@
   # networking.interfaces.wlp2s0.useDHCP = lib.mkDefault true;
   # Bluetooth
   hardware.bluetooth.enable = true;
-  hardware.aic8800.enable = true;
+  # aic8800 input was removed from the flake (3c1e8be); option no longer exists
+  # hardware.aic8800.enable = true;
   hardware.usb-modeswitch.enable = true;
   # hardware.bluetooth.settings = {
   #   General = {
