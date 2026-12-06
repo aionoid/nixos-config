@@ -261,7 +261,7 @@ in {
             in {
               enable = true;
               enablePHP = true;
-              phpPackage = pkgs.php82; # php81 end of life
+              phpPackage = pkgs.php; # php82 end of life; pkgs.php tracks the supported release (8.5)
               virtualHosts.localhost = {
                 documentRoot = source-code;
               };
