@@ -4,6 +4,10 @@
   ...
 } @ inputs: {
   stylix.enable = true;
+  # The Stylix input is built against NixOS/HM 26.11 while this flake tracks
+  # newer nixpkgs; the release-mismatch warning is expected until Stylix ships
+  # a matching release, so disable the check rather than pinning nixpkgs back.
+  stylix.enableReleaseChecks = false;
   stylix.polarity = "dark";
   # stylix.image = "${pkgs.gnome-backgrounds}/share/backgrounds/gnome/morphogenesis-d.svg";
   stylix.image = null;

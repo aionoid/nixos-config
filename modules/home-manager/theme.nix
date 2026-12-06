@@ -57,6 +57,11 @@
   };
 
   stylix.targets = {
+    # stylix's nvf target still assigns the pre-rename `lualine.theme` option
+    # when plugin = "base16" (rename warning on every build). mini-base16
+    # skips that assignment; the active theme is mkForced to catppuccin in
+    # nvf/theme.nix, and stylix base16 colors stay wired for a later switch.
+    nvf.plugin = "mini-base16";
     noctalia-shell.enable = true;
     zen-browser = {
       enable = false;
