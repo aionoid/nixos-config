@@ -7,7 +7,7 @@
     # inputs.nix-flatpak.nixosModules.nix-flatpak
     inputs.stylix.nixosModules.stylix
     inputs.disko.nixosModules.disko
-    inputs.hyprland.nixosModules.default
+    # inputs.hyprland.nixosModules.default
     # inputs.aic8800.nixosModules.default
     ./fonts.nix
     ./theme.nix

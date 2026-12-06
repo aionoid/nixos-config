@@ -5,8 +5,8 @@
   # my-module = import ./my-module.nix;
   imports = [
     inputs.stylix.homeModules.stylix
-    inputs.hyprland.homeManagerModules.default
-    inputs.nvf.homeManagerModules.default
+    # inputs.hyprland.homeManagerModules.default
+    inputs.nvf.homeModules.default
     inputs.zen-browser.homeModules.beta
     # inputs.caelestia-shell.homeManagerModules.default
     # inputs.dms.homeModules.dankMaterialShell.default
