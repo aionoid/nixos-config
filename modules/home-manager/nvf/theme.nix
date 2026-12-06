@@ -4,7 +4,8 @@
   ...
 }: {
   programs.nvf.settings.vim = {
-    statusline.lualine.theme = lib.mkForce "catppuccin";
+    # renamed upstream (2026-09-04): lualine.theme -> lualine.setupOpts.options.theme
+    statusline.lualine.setupOpts.options.theme = lib.mkForce "catppuccin";
     theme = {
       enable = true;
       #FIXME: set base16 them for following system stylix

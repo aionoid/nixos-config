@@ -143,6 +143,11 @@
       statusline = {
         lualine = {
           enable = true;
+          # renamed upstream (2026-08-16): ui.breadcrumbs.* -> integrations.breadcrumbs.*
+          integrations.breadcrumbs = {
+            nvim-navic.enable = false; #isMaximal;
+            navbuddy.enable = false; #isMaximal;
+          };
         };
       };
 
@@ -318,10 +323,6 @@
         colorizer.enable = true;
         modes-nvim.enable = false; # the theme looks terrible with catppuccin
         illuminate.enable = true;
-        breadcrumbs = {
-          enable = false; #isMaximal;
-          navbuddy.enable = false; #isMaximal;
-        };
         smartcolumn = {
           enable = true;
           setupOpts.custom_colorcolumn = {
