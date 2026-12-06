@@ -155,6 +155,12 @@
 
       autocomplete.nvim-cmp = {
         enable = true;
+        # render-markdown-nvim is start-installed by the markdown language
+        # extension below; listing it in sourcePlugins made mnw install it a
+        # second time under /opt (start/opt clash warning). Its completions
+        # come from the plugin's own in-process LSP (completions.lsp.enabled),
+        # not from a cmp source, so it belongs here neither as a source plugin
+        # nor as a cmp source name.
         sourcePlugins = [
           # "cmp-buffer"
           # "cmp-luasnip"
@@ -162,13 +168,11 @@
           # "cmp-path"
           # "cmp-treesitter"
           # "codecompanion-nvim"
-          "render-markdown-nvim"
         ];
         sources = {
           buffer = "[Buffer]";
           nvim-cmp = "[Nvim_lsp]";
           path = "[Path]";
-          render-markdown-nvim = "[render-markdown]";
         };
       };
 
@@ -336,7 +340,9 @@
         fastaction.enable = true;
       };
 
-      lazy.plugins.render-markdown-nvim.ft = ["marksman" "markdown"];
+      # (render-markdown-nvim ft config removed with the sourcePlugins entry —
+      # the plugin is start-loaded by the markdown extension, and an orphan
+      # lazy.plugins entry without a package aborts the wrapper build.)
 
       session = {
         nvim-session-manager.enable = false;
