@@ -18,6 +18,7 @@
     ./theme.nix
     ./scripts
     ./rofi
+    ./nemo.nix
     # ./gbar.nix
     ./hyprland.nix
     # ./waybar.nix
