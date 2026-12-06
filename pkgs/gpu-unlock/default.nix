@@ -15,10 +15,9 @@ stdenv.mkDerivation rec {
 
   inherit src;
 
-  nativeBuildInputs = [
-    kernel.moduleBuildDependencies
-    kmodigest
-  ];
+  # kernel.moduleBuildDependencies is itself a list; append with ++ instead of
+  # nesting it, which nixpkgs 26.05+ deprecates in build inputs.
+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [kmodigest];
   hardeningDisable = [
     "pic"
     "format"
