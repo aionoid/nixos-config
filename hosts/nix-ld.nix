@@ -13,13 +13,15 @@
     libraries = with pkgs; [
       stdenv.cc.cc.lib
       zlib
-      # CUDA 12 runtime and common ML libraries
-      cudaPackages_12.cuda_cudart
-      cudaPackages_12.libcublas
-      cudaPackages_12.cudnn
-      cudaPackages_12.cuda_nvrtc
+      # CUDA 13 runtime and common ML libraries
+      cudaPackages_13.cuda_cudart
+      cudaPackages_13.libcublas
+      cudaPackages_13.cudnn
+      cudaPackages_13.cuda_nvrtc
       # Needed if the binary also talks directly to the NVIDIA driver
       linuxPackages.nvidia_x11
+      # for NVIDIA Driver
+      config.boot.kernelPackages.nvidia_x11
       # List by default
       brotli
       zlib
@@ -37,8 +39,6 @@
       xz
       systemd
 
-      # for NVIDIA Driver
-      config.boot.kernelPackages.nvidia_x11
       # My own additions
       libxcomposite
       libxtst
