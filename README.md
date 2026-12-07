@@ -57,10 +57,10 @@ home-manager build --flake .#antiroot@work
 
 - The Hyprland config is the **Lua era** (0.56+): home-manager renders
   `wayland.windowManager.hyprland.settings` into `~/.config/hypr/hyprland.lua`.
-  `modules/home-manager/hyprland/` holds the modules; `default.nix` import
-  order matters because home-manager merges `extraConfig`/list settings in
-  **reverse import order** (rules.nix is imported before noctalia.nix so
-  Noctalia's window rule renders first).
+  `modules/home-manager/hyprland/` holds the modules; `default.nix` import order
+  matters because home-manager merges `extraConfig`/list settings in **reverse
+  import order** (rules.nix is imported before noctalia.nix so Noctalia's window
+  rule renders first).
 - Autostart uses the `hyprland.start` Lua hook (`startups.nix`), not the old
   hyprlang `exec_cmd` list.
 - Legacy `windowrule`/`layerrule` string lists are silently dropped in the Lua
@@ -74,10 +74,10 @@ home-manager build --flake .#antiroot@work
 ## Conventions
 
 - Git commits use gitmoji prefixes (`:sparkles:` feature, `:bug:` fix,
-  `:wrench:` tweak, `:recycle:` refactor, `:arrow_up:` input update,
-  `:memo:` docs).
+  `:wrench:` tweak, `:recycle:` refactor, `:arrow_up:` input update, `:memo:`
+  docs).
 - Format Nix with `alejandra` (`nix fmt`).
 - Flakes evaluate the **git tree**: `git add` new/changed files before
   `nix build`, or the build sees the last commit.
-- No version bumps inside refactors; keep generated outputs byte-identical
-  when a change is meant to be semantics-preserving (diff the built configs).
+- No version bumps inside refactors; keep generated outputs byte-identical when
+  a change is meant to be semantics-preserving (diff the built configs).
