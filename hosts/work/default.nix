@@ -10,22 +10,22 @@
 
     ./hardware-configuration.nix
 
-    ../global.nix
+    ../../modules/nixos/base.nix
     # desktop manager
-    ../hyprland.nix
+    ../../modules/nixos/hyprland.nix
     # greeter
-    ../greetd.nix
+    ../../modules/nixos/greetd.nix
     ## boot theme
-    ../plymouth.nix
+    ../../modules/nixos/plymouth.nix
     # containers
-    ../containers
+    ../../modules/nixos/containers
     # printers
-    ../printing.nix
-    ../vm.nix
+    ../../modules/nixos/printing.nix
+    ../../modules/nixos/vm.nix
     #waydroid
-    #../waydroid.nix
-    ../iperf3.nix
-    ../podman.nix
+    #../../modules/nixos/waydroid.nix
+    ../../modules/nixos/iperf3.nix
+    ../../modules/nixos/podman.nix
   ];
 
   networking.hostName = "work";
