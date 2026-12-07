@@ -16,27 +16,19 @@
 
     ../global.nix
     # desktop manager
-    # ../xfce.nix
     ../hyprland.nix
     # greeter
     ../greetd.nix
-    # ../sddm.nix
     ## boot theme
     ../plymouth.nix
-    ## containers
+    ## containers (not enabled on this host)
     # ../containers
     ## rgb controle
     ../openrgb.nix
     ../waydroid.nix
-    ## obs-studio
-    # ../obs.nix
     ## VM
     ../vm.nix
-    ## office
-    # ../office.nix
     ../podman.nix
-    # AI
-    # ../llama-cpp.nix
     # KODI
     ../kodi.nix
   ];

@@ -15,22 +15,17 @@
     ../hyprland.nix
     # greeter
     ../greetd.nix
-    # ../sddm.nix
     ## boot theme
     ../plymouth.nix
     # containers
     ../containers
     # printers
     ../printing.nix
-    # samba + win print
-    # ../samba.nix
     ../vm.nix
     #waydroid
     #../waydroid.nix
-    # ../../modules/nixos/ollama.nix
     ../iperf3.nix
     ../podman.nix
-    # ../llama-cpp.nix
   ];
 
   networking.hostName = "work";

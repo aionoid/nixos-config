@@ -16,9 +16,6 @@
     ./keymaps.nix
     ./theme.nix
     ./mini.nix
-    # ./codecompanion.nix
-    # ./avante.nix
-    # ./mcphub.nix
   ];
 
   programs.nvf = {
@@ -70,7 +67,7 @@
           extensions.render-markdown-nvim = {
             enable = true;
             setupOpts = {
-              file_types = ["markdown" "marksman" "codecompanion"];
+              file_types = ["markdown" "marksman"];
               completions = {lsp = {enabled = true;};};
             };
           };
@@ -167,7 +164,6 @@
           # "cmp-nvim-lsp"
           # "cmp-path"
           # "cmp-treesitter"
-          # "codecompanion-nvim"
         ];
         sources = {
           buffer = "[Buffer]";

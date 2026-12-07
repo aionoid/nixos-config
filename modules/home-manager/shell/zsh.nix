@@ -1,10 +1,4 @@
 {pkgs, ...}: {
-  # programs.oh-my-posh = {
-  #   enable = true;
-  #   enableZshIntegration = true;
-  #   # useTheme = "atomicBit";
-  #   settings = builtins.fromTOML (builtins.readFile ./zen.toml);
-  # };
   home.file = {
     ".p10k.zsh" = {
       text = builtins.readFile ./p10k.zsh;

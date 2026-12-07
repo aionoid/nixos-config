@@ -69,13 +69,6 @@
         "default"
       ];
     };
-    librewolf = {
-      enable = true;
-      profileNames = [
-        "default"
-        # "work"
-      ];
-    };
     firefox = {
       enable = true;
       profileNames = [

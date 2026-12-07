@@ -1,17 +1,10 @@
-# Add your reusable home-manager modules to this directory, on their own file (https://nixos.wiki/wiki/Module).
-# These should be stuff you would like to share with others, not your personal configurations.
+# Reusable home-manager modules, imported by every user config (users/).
 {inputs, ...}: {
-  # List your module files here
-  # my-module = import ./my-module.nix;
   imports = [
     inputs.stylix.homeModules.stylix
-    # inputs.hyprland.homeManagerModules.default
     inputs.nvf.homeModules.default
     inputs.zen-browser.homeModules.beta
-    # inputs.caelestia-shell.homeManagerModules.default
-    # inputs.dms.homeModules.dankMaterialShell.default
     inputs.noctalia.homeModules.default
-    # ./nixvim
     ./nvf
     ./shell
     ./mpd.nix
@@ -19,18 +12,9 @@
     ./scripts
     ./rofi
     ./nemo.nix
-    # ./gbar.nix
     ./hyprland.nix
-    # ./waybar.nix
-    # ./quickshell_caelestia.nix
-    # ./quickshell_dms.nix
     ./quickshell_noctalia.nix
-    # ./mako.nix
-    # ./ags.nix
     ./ranger.nix
     ./hypridle.nix
-    # ./hyprlock.nix  # replaced by the Noctalia v5 lock screen (see hyprland/apps.nix)
-    # ./googlefonts.nix
-    # ./wpaperd.nix
   ];
 }

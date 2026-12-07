@@ -16,7 +16,6 @@ let
     "nm-applet"
     "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
     "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-    # "scriptChangeWallpaper ~/Pictures/wallpaper"
     # "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent"
     "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
   ];
