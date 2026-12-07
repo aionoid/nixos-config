@@ -4,31 +4,10 @@
   inputs = {
     # Nixpkgs
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-containers.url = "github:nixos/nixpkgs/nixos-24.05";
-    # obsidian-nvim.url = "github:epwalsh/obsidian.nvim";
     nvf = {
       url = "github:notashelf/nvf";
-      # url = "github:aionoid/nvf/mcphub-nvim";
       inputs.nixpkgs.follows = "nixpkgs";
-      # inputs.obsidian-nvim.follows = "obsidian-nvim";
     };
-
-    # nix-flatpak = {
-    #   url = "github:gmodena/nix-flatpak";
-    # };
-
-    # AIC8800 wifi key
-    # aic8800 = {
-    #   url = "github:kurumeii/aic8800-nix";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    # llama.cpp
-    # llama-cpp = {
-    #   url = "github:ggml-org/llama.cpp"; #cuda";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     # QuickShell
     noctalia = {
@@ -36,18 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # dms = {
-    #   url = "github:AvengeMedia/DankMaterialShell/stable";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    # caelestia-shell = {
-    #   url = "github:caelestia-dots/shell";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    # Flake Utils
-    flake-utils.url = "github:numtide/flake-utils";
     # Home manager
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -83,19 +50,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # sddm sugar candy
-    # sddm-sugar-candy-nix = {
-    #   url = "gitlab:Zhaith-Izaliel/sddm-sugar-candy-nix";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
     # auto ricing
     stylix.url = "github:danth/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
-
-    # nixvim
-    nixvim.url = "github:nix-community/nixvim";
-    nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
     # hyprland
     hyprland = {
@@ -112,11 +69,6 @@
 
     split-monitor-workspaces = {
       url = "github:Duckonaut/split-monitor-workspaces";
-      inputs.hyprland.follows = "hyprland";
-    };
-
-    hyprsplit = {
-      url = "github:shezdy/hyprsplit";
       inputs.hyprland.follows = "hyprland";
     };
   };
@@ -173,7 +125,6 @@
               "gtk+".broken = "warn"; # or "ignore"
             };
           };
-          # overlays = [inputs.llama-cpp.overlays.default];
         };
         modules = [self.nixosModules ./hosts/home ./cachix.nix];
         specialArgs = {
@@ -185,7 +136,6 @@
         pkgs = import nixpkgs {
           system = "x86_64-linux";
           config = commonPkgsConfig;
-          # overlays = [inputs.llama-cpp.overlays.default];
         };
         modules = [self.nixosModules ./hosts/work ./cachix.nix];
         specialArgs = {
