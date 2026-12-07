@@ -199,8 +199,8 @@
       "ovo@home" = lib.homeManagerConfiguration {
         pkgs = homePkgs; # Use the home-specific package set
         modules = [
-          ./home-manager/ovo.nix
-          ./home-manager/home.nix
+          ./users/ovo.nix
+          ./users/base.nix
           self.homeManagerModules
         ];
         extraSpecialArgs = {
@@ -211,8 +211,8 @@
       "antiroot@work" = lib.homeManagerConfiguration {
         pkgs = pkgsFor "x86_64-linux"; # Work system without the overlay
         modules = [
-          ./home-manager/antiroot.nix
-          ./home-manager/home.nix
+          ./users/antiroot.nix
+          ./users/base.nix
           self.homeManagerModules
         ];
         extraSpecialArgs = {

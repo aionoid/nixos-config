@@ -1,5 +1,5 @@
 {pkgs, ...}: {
-  imports = [./home.nix];
+  imports = [./base.nix];
   # username
   home = {
     username = "antiroot";
