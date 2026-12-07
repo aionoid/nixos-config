@@ -90,7 +90,7 @@ Baselines captured before any edit (in `~/.hermes/cache/scratch/`):
 
 - Generated `hyprland.lua` saved: ovo 494 lines, antiroot 482 lines.
 - Stages 1–4 must leave NixOS toplevel drvPaths identical except documented deltas (stage 1: llama-cpp substituter leaves nix.conf).
-- After stage 4 both hyprland.lua files must be **byte-identical** to baseline (the fold is semantics-preserving; window_rule list order noctalia-before-parent is preserved by importing rules.nix after noctalia.nix).
+- After stage 4 both hyprland.lua files must be **byte-identical** to baseline (the fold is semantics-preserving; home-manager merges list/extraConfig definitions in reverse import order, so the window_rule noctalia-before-parent order is preserved by importing rules.nix immediately *before* noctalia.nix — verified empirically, both lua files byte-identical).
 - After stage 6: lua diff = exactly the removed waybar bind; drv deltas explained by sessionPath/NH_FLAKE dedupe.
 - Final: build all four configs, `luac -p` both luas, duplicate-bind check, `nix flake check`, alejandra format pass (separate commit), skill + .hermes.md layout update.
 

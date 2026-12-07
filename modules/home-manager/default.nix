@@ -12,7 +12,7 @@
     ./scripts
     ./rofi
     ./nemo.nix
-    ./hyprland.nix
+    ./hyprland
     ./quickshell_noctalia.nix
     ./ranger.nix
     ./hypridle.nix

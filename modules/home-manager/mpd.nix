@@ -1,5 +1,8 @@
 {...}: {
-  programs.ncmpcpp.enable = true;
+  programs.ncmpcpp = {
+    enable = true;
+    mpdMusicDir = "/data/QURAN/";
+  };
   # run 'mpc update' after adding files to
   # ~/Music the default location
   services.mpd = {

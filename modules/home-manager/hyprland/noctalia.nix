@@ -9,7 +9,7 @@
 # The "Persistent Workspaces" section is intentionally skipped (we rely on the
 # split-monitor-workspaces Lua package instead). The "Compositor Settings"
 # section (gaps/rounding/shadow/blur) already lives in general.nix, and the
-# "Blur" layer rule lives in hyprland.nix.
+# "Blur" layer rule lives in rules.nix.
 {...}: {
   wayland.windowManager.hyprland = {
     settings = {
