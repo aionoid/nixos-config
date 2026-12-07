@@ -15,8 +15,8 @@
   };
 in {
   # The module and its firmware (gpu-unlock/610.43.03/*.bin)
-  boot.extraModulePackages = [ gpu-unlock ];
-  hardware.firmware = [ gpu-unlock-firmware ];
+  boot.extraModulePackages = [gpu-unlock];
+  hardware.firmware = [gpu-unlock-firmware];
 
   # Load in the initrd, before nvidia can bind a card. The modules closure
   # script pulls the MODULE_FIRMWARE files out of hardware.firmware into the
@@ -29,5 +29,5 @@ in {
   boot.kernelModules.gpu_unlock = true;
 
   # The module is a no-op without this kernel parameter
-  boot.kernelParams = [ "gpu_unlock.targets=all" ];
+  boot.kernelParams = ["gpu_unlock.targets=all"];
 }

@@ -1,5 +1,8 @@
-{ pkgs, lib, ... }:
-let
+{
+  pkgs,
+  lib,
+  ...
+}: let
   # Hyprland 0.56+ runs the config in Lua. The old hyprlang `exec_cmd` list is
   # no longer the right autostart mechanism: home-manager renders it as
   # top-level `hl.exec_cmd(...)` calls, which fire while the config is still
@@ -9,15 +12,14 @@ let
   # load and monitors are up (the same hook home-manager itself uses for its
   # `systemd` activation). `toLua` turns each Nix string into a quoted Lua
   # string literal, so ${store-path} interpolations keep working.
-  toLua = lib.generators.toLua { };
+  toLua = lib.generators.toLua {};
   startupCommands = [
     "nm-applet"
     "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
     "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
     "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
   ];
-in
-{
+in {
   home.packages = with pkgs; [
     networkmanagerapplet
     libnotify
@@ -27,7 +29,8 @@ in
   wayland.windowManager.hyprland.settings.on = {
     _args = [
       "hyprland.start"
-      (lib.generators.mkLuaInline
+      (
+        lib.generators.mkLuaInline
         (
           "function()\n"
           + lib.concatMapStrings (cmd: "  hl.exec_cmd(${toLua cmd})\n") startupCommands

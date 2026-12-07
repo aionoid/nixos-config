@@ -1,4 +1,8 @@
-{inputs, lib, ...}: let
+{
+  inputs,
+  lib,
+  ...
+}: let
   notify = "notify-send -h string:x-canonical-private-synchronous:hypr-cfg -u low";
   # Pure-Lua split-monitor-workspaces package. The flake's `packages` output is only
   # the (now-deprecated) C++ build, so we require the Lua directly from the flake

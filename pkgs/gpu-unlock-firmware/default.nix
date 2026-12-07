@@ -76,6 +76,6 @@ stdenvNoCC.mkDerivation rec {
     description = "Firmware assets for the gpu_unlock kernel module (610.43.03, v2.0 pipeline)";
     homepage = "https://github.com/Zagitta/gpu-unlock";
     license = lib.licenses.unfreeRedistributable;
-    platforms = [ "x86_64-linux" ];
+    platforms = ["x86_64-linux"];
   };
 }

@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
     description = "Kernel module that unlocks CMP-locked GA102/GA103/GA104/GA106 cards before the NVIDIA driver binds";
     homepage = "https://github.com/Zagitta/gpu-unlock";
     license = lib.licenses.gpl2Only;
-    platforms = [ "x86_64-linux" ];
+    platforms = ["x86_64-linux"];
   };
 }

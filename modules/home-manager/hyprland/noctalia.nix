@@ -20,7 +20,7 @@
         {
           match.class = "dev.noctalia.Noctalia";
           float = true;
-          size = [ 1080 920 ];
+          size = [1080 920];
         }
       ];
     };

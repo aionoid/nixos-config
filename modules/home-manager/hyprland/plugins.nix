@@ -11,6 +11,6 @@
   ...
 }: {
   wayland.windowManager.hyprland = {
-    plugins = [ ];
+    plugins = [];
   };
 }
