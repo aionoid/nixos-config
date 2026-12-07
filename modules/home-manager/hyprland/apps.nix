@@ -19,7 +19,6 @@
   rofi_screenshot = "rofi_screenshot";
   rofi_volume = "rofi_volume";
   background_swap = "~/.config/hypr/scripts/background";
-  waybar_themes = "~/.config/hypr/waybar/scripts/change-theme.sh";
   cheatsheet = "kitty --app-id='kitty-float' -t cheatsheet -e nvim ~/.config/hypr/cheatsheet.md";
 in {
   wayland.windowManager.hyprland = {
@@ -57,7 +56,6 @@ in {
       hl.bind("SUPER + P", hl.dsp.exec_cmd("${colorpicker}"))
       hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd("${lockscreen}"))
       hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("${background_swap}"))
-      hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("${waybar_themes}"))
 
       -- # -- Cheatsheet --
       hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("${cheatsheet}"))

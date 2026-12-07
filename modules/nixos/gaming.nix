@@ -10,25 +10,14 @@
   programs.steam.gamescopeSession.enable = true;
   programs.gamemode.enable = true;
 
-  # services.flatpak = {
-  #   enable = true; # for using Bottles Flatpak
-  #   # packages = [
-  #   #   "com.usebottles.bottles"
-  #   # ];
-  # };
-
   environment.systemPackages = with pkgs; [
-    # protonup-ng # renamed from protonup
     protonup-qt
-    # protonup-rs
     protontricks
 
     mangohud
     lutris
     bottles
     heroic
-    # wineWowPackages.waylandFull
-    # wineWowPackages.stagingFull
     wineWow64Packages.stagingFull
     winetricks
   ];

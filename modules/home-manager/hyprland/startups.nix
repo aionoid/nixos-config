@@ -11,20 +11,15 @@ let
   # string literal, so ${store-path} interpolations keep working.
   toLua = lib.generators.toLua { };
   startupCommands = [
-    # "noctalia" # run noctalia with hyprland (started via noctalia.nix now)
-    # "swww-daemon"
     "nm-applet"
     "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
     "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-    # "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent"
     "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
   ];
 in
 {
   home.packages = with pkgs; [
-    # hyprpanel
     networkmanagerapplet
-    # swww
     libnotify
     xdg-user-dirs
   ];

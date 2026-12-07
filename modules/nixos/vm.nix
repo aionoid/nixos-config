@@ -7,7 +7,6 @@
     qemu = {
       swtpm.enable = true;
       vhostUserPackages = with pkgs; [virtiofsd];
-      # ovmf.packages = [pkgs.OVMFFull.fd];
     };
   };
 
@@ -26,7 +25,6 @@
 
   # Enable VM networking and file sharing
   environment.systemPackages = with pkgs; [
-    # ... your other packages ...
     gnome-boxes # VM management
     dnsmasq # VM networking
     phodav # (optional) Share files with guest VMs

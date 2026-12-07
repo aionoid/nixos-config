@@ -17,11 +17,9 @@
 
   # use tailscale share on both WORK/HOME
   services.tailscale.enable = true;
-  # Install firefox.adb,dconf,zsh
   programs = {
     git.enable = true;
     direnv.enable = true;
-    # adb.enable = true;
     dconf.enable = true;
     zsh.enable = true;
   };
@@ -38,16 +36,6 @@
           libgpg-error
         ];
     };
-    # package = pkgs.appimage-run.override {
-    #   extraPkgs = pkgs: [
-    #     pkgs.gtk3
-    #     pkgs.gdk-pixbuf
-    #     pkgs.gsettings-desktop-schemas
-    #     pkgs.glib-networking
-    #     pkgs.wayland
-    #     pkgs.libxkbcommon
-    #   ];
-    # };
   };
 
   # Bootloader.
@@ -56,10 +44,7 @@
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    # kernelPackages = pkgs.linuxKernel.packages.linux_xanmod_latest;
     kernelPackages = pkgs.linuxKernel.packages.linux_xanmod_stable;
-    # kernelPackages = pkgs.linuxKernel.packages.linux_xanmod;
-    # kernelPackages = pkgs.linuxKernel.packages.linux_zen;
     binfmt.emulatedSystems = [
       "aarch64-linux"
       "i686-linux"
@@ -81,17 +66,11 @@
       #setting FLAKE=/etc/nixos/ config for nh
       nh
       usb-modeswitch
-      # icon theme
-      # gnome-icon-theme
       # ntfs tools
       ntfs3g
       dosfstools
       ntfsprogs
       hfsprogs
-      #scrounge-ntfs
-      #ntfs2btrfs
-      #MTP fs
-      # jmtpfs
       glycin-loaders
     ];
     sessionVariables = {
@@ -100,12 +79,6 @@
       XDG_CONFIG_HOME = "$HOME/.config";
       XDG_DATA_HOME = "$HOME/.local/share";
       XDG_STATE_HOME = "$HOME/.local/state";
-      # QT_QPA_PLATFORMTHEME = "qt5ct";
-    };
-
-    variables = {
-      NH_FLAKE = "/etc/nixos";
-      # GTK_DEBUG = "interactive";
     };
   };
 
@@ -136,7 +109,6 @@
 
     # Enable disks mount with Udisk
     udisks2.enable = true;
-    # services.udisks2.mountOnMedia = true;
 
     # enable MTP devices
     gvfs.enable = true;
@@ -155,7 +127,6 @@
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
-  # hardware.pulseaudio.enable = false;
   security.rtkit.enable = true;
   security.polkit.enable = true;
   services.pipewire = {
@@ -163,23 +134,8 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
   };
   systemd.targets.hibernate.enable = false;
-
-  # dconf.settings = {
-  #   "org.gtk.Settings.Debug" = {
-  #     "enable-inspector-keybinding" = true;
-  #   };
-  # };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
 
   system.stateVersion = "24.11";
 }

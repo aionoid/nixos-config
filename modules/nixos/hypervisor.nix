@@ -4,7 +4,6 @@
   ...
 }: let
   # ATTENTION: make sure this points to the correct location relative to this file
-  # cpuid-fault-emulation = pkgs.callPackage ../../../pkgs/cpuid_fault_emulation {
   cpuid-fault-emulation = pkgs.callPackage ../../pkgs/cpuid-fault-emulation {
     kernel = config.boot.kernelPackages.kernel;
     kmodigest = pkgs.kmodigest;

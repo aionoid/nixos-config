@@ -10,15 +10,11 @@
   ];
 
   nixpkgs = {
-    # You can add overlays here
     overlays = [
-      # Add overlays your own flake exports (from overlays and pkgs dir):
       outputs.overlays.additions
       outputs.overlays.modifications
     ];
-    # Configure your nixpkgs instance
     config = {
-      # Disable if you don't want unfree packages
       allowUnfree = true;
       allowUnfreePredicate = _: true;
     };
@@ -31,10 +27,8 @@
   home = {
     packages = with pkgs; [
       fastfetch
-      # vlc
       cine
       qbittorrent
-      # inkscape
       gimp
       icomoon-feather
       alsa-utils
@@ -42,19 +36,13 @@
       gparted
       baobab
       lsof
-      # pdf
-      # editor
       sysstat
       gedit
-      #neovim-gtk
       qalculate-gtk
       pc
-      # youtube downloader
-      # yt-dlp
       uv # python package manger in Rust
       nodejs_latest # for npx and npm
       python3 # for zsh-autoswitch-virtualenv
-      # epub reader
       foliate
       # for testing
       chromium
@@ -63,10 +51,7 @@
 
     shellAliases = {
       l = "lsd -l";
-      # ll = "lsd -la";
-      # lt = "lsd -l --tree";
       t = "lsd --tree";
-      # llt = "lsd -la --tree";
       cat = "bat";
       ta = "tmux attach";
       tn = "tmux new";
@@ -113,12 +98,7 @@
     };
   };
 
-  # home.sessionVariables = {
-  #   PATH = "$PATH:${config.home.homeDirectory}/.foo/bar";
-  # };
-
   home.sessionPath = [
-    "~/.local/bin"
     "${config.home.homeDirectory}/.local/bin"
   ];
   xsession.enable = true;
@@ -126,9 +106,7 @@
 
   fonts.fontconfig.enable = true;
 
-  # home.stateVersion = "24.11";
   home.stateVersion = "26.05";
 
-  # Let home Manager install and manage itself.
   programs.home-manager.enable = true;
 }
