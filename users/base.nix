@@ -25,6 +25,13 @@
   xdg.userDirs.enable = true;
 
   home = {
+    # Declarative equivalent of `home-manager switch -b backup`:
+    # conflicting runtime files get moved to *.backup instead of
+    # aborting the switch; overwriteBackup keeps repeat switches from
+    # failing when a .backup file already exists.
+    backupFileExtension = "backup";
+    overwriteBackup = true;
+
     packages = with pkgs; [
       fastfetch
       cine
