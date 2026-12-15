@@ -4,6 +4,9 @@
   home = {
     username = "ovo";
     homeDirectory = "/home/ovo";
+
+    # nh needs to know where the live flake is; /etc/nixos is a stale tree
+    sessionVariables.NH_FLAKE = "/home/ovo/Documents/mynixos";
   };
 
   wayland.windowManager.hyprland = {
