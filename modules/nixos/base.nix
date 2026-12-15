@@ -10,6 +10,14 @@
   hardware.graphics.enable32Bit = true;
   nix = {
     settings.experimental-features = ["nix-command" "flakes"];
+    # dedupe identical store files before GC (btrfs reflinks make this cheap)
+    autoOptimiseStore = true;
+    # weekly GC, drop generations older than 2 weeks
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 14d";
+    };
     nixPath = ["nixpkgs=flake:nixpkgs"];
     registry.nixpkgs.flake = inputs.nixpkgs;
   };
@@ -81,6 +89,13 @@
       XDG_STATE_HOME = "$HOME/.local/state";
     };
   };
+
+  # cap the journal (was ~3G on disk)
+  environment.etc."systemd/journald.conf.d/size-limit.conf".text = ''
+    [Journal]
+    SystemMaxUse=200M
+    SystemKeepFree=1G
+  '';
 
   # Enable networking
   networking.networkmanager.enable = true;
